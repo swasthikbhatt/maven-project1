@@ -1,5 +1,8 @@
 package org.example;
 
+import org.example.beanscopes.*;
+import org.example.circulardependency.OrderServiceCircular;
+import org.example.circulardependency.PaymentServiceCircular;
 import org.example.config.AppConfig;
 import org.example.delivery.DeliveryService;
 import org.example.payment.PaymentService;
@@ -9,11 +12,15 @@ import org.example.service.NotificationService;
 import org.example.service.OrderService;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+import java.io.IOException;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 
 public class Main
 {
-    public static void main(String[] args)
-    {
+    public static void main(String[] args) {
         // Here AppConfig.class means giving metadata using JAVA Reflection API.
         ApplicationContext context = new AnnotationConfigApplicationContext(AppConfig.class);
 
@@ -42,5 +49,32 @@ public class Main
 
         orderService.placeOrder();
         deliveryManager.showMessage();
+
+        // Circular dependency
+        OrderServiceCircular orderServiceCircular = context.getBean(OrderServiceCircular.class);
+        PaymentServiceCircular paymentServiceCircular = context.getBean(PaymentServiceCircular.class);
+        System.out.println(orderServiceCircular);
+        System.out.println(paymentServiceCircular);
+
+        // bean scopes
+        // singleton
+        UserService obj1 = context.getBean(UserService.class);
+        UserService obj2 = context.getBean(UserService.class);
+        System.out.println(obj1 == obj2);
+        TestUserService testUserService = context.getBean(TestUserService.class);
+        testUserService.test();
+
+        // singleton confusion with @Bean
+        BookService bookService1 = context.getBean("bookServiceBean1", BookService.class);
+        BookService bookService2 = context.getBean("bookServiceBean2", BookService.class);
+        System.out.println("BookService comparision");
+        System.out.println(bookService1 == bookService2);
+
+        // prototype
+        ClientService obj3 = context.getBean(ClientService.class);
+        ClientService obj4 = context.getBean(ClientService.class);
+        System.out.println(obj3 == obj4);
+        TestClientService testClientService = context.getBean(TestClientService.class);
+        testClientService.test();
     }
 }

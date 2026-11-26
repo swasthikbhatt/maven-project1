@@ -1,6 +1,8 @@
 package org.example.config;
 
 import org.example.User;
+import org.example.beanscopes.BookService;
+import org.example.beanscopes.UserService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
@@ -17,5 +19,17 @@ public class AppConfig
     public User createUserClassBeanAndGiveItToIocContainerToStoreAndManageWhileReadingAppConfigClass()
     {
         return new User("swasthik", 23);
+    }
+
+    @Bean(name = "bookServiceBean1")
+    public BookService createBookService()
+    {
+        return new BookService();
+    }
+
+    @Bean(name = "bookServiceBean2")
+    public BookService createBookServiceNew()
+    {
+        return new BookService();
     }
 }
