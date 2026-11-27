@@ -4,7 +4,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
 @Component
-@Scope("prototype")
+@Scope("prototype") // u can use this also @Scope(ConfigurableBeanFactory.SCOPE_PROTOTYPE)
 public class ClientService
 {
     static int counter = 0;
