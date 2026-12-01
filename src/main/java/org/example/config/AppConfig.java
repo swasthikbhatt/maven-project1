@@ -21,6 +21,12 @@ public class AppConfig
         return new User("swasthik", 23);
     }
 
+    @Bean(name = "userBeanCreatedBySwasthik")
+    public User createUserBean()
+    {
+        return new User("swasthik", 23);
+    }
+
     @Bean(name = "bookServiceBean1")
     public BookService createBookService()
     {

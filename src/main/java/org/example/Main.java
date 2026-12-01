@@ -10,6 +10,7 @@ import org.example.service.DeliveryManager;
 import org.example.service.LocationService;
 import org.example.service.NotificationService;
 import org.example.service.OrderService;
+import org.springframework.beans.factory.config.BeanDefinition;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import java.io.IOException;
@@ -30,8 +31,18 @@ public class Main
         System.out.println(orderService);
         System.out.println(deliveryManager);
 
+        /* See when you use @Bean to create a bean, Spring will use the method name as the bean name. So here, the bean name is createUserClassBeanAndGiveItToIocContainerToStoreAndManageWhileReadingAppConfigClass. But if you want to give a custom name to your bean, you can use @Bean(name = "customName") annotation.
+           Exception in thread "main" org.springframework.beans.factory.NoUniqueBeanDefinitionException: No qualifying bean of type 'org.example.User' available: expected single matching bean but found 2: createUserClassBeanAndGiveItToIocContainerToStoreAndManageWhileReadingAppConfigClass,userBeanCreatedBySwasthik
         User user = context.getBean(User.class);
-        System.out.println(user);
+        System.out.println(user); */
+
+        User user1 = context.getBean("createUserClassBeanAndGiveItToIocContainerToStoreAndManageWhileReadingAppConfigClass", User.class);
+        System.out.println(user1);
+
+        User user2 = context.getBean("userBeanCreatedBySwasthik", User.class);
+        System.out.println(user2);
+
+        System.out.println("Bean name comparision --> " + (user1 == user2));
 
         PaymentService paymentService = context.getBean(PaymentService.class); // Spring finds two beans of type PaymentService. UPIPayment has @Primary. Spring selects UPIPayment.
         PaymentService paymentService1 = context.getBean("cardPayment", PaymentService.class); // Even though UPIPayment has @Primary! Why? Because you're explicitly requesting the bean by its name. @Primary doesn't override an explicit bean-name lookup.
