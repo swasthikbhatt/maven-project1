@@ -5,6 +5,7 @@ import org.example.circulardependency.OrderServiceCircular;
 import org.example.circulardependency.PaymentServiceCircular;
 import org.example.config.AppConfig;
 import org.example.delivery.DeliveryService;
+import org.example.dynamicbeans.FacilityService;
 import org.example.payment.PaymentService;
 import org.example.service.DeliveryManager;
 import org.example.service.LocationService;
@@ -87,5 +88,9 @@ public class Main
         System.out.println(obj3 == obj4);
         TestClientService testClientService = context.getBean(TestClientService.class);
         testClientService.test();
+
+        FacilityService facilityService = context.getBean(FacilityService.class);
+        facilityService.orderFacility(true);
+        facilityService.orderFacility(false);
     }
 }
